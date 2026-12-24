@@ -8,8 +8,9 @@ Runs off the control loop in a worker thread. The flight code never blocks on it
 and never *needs* it -- it reads whatever judgment is currently cached, and the
 reflex layer in run.py owns safety regardless of what comes back.
 """
-import os, threading, queue, time
-from typesafe_sdk import TypeSafeClient, Choice, Noul, Score
+import threading, queue, time
+from typesafe_sdk import Choice, Noul, Score
+import local_judge
 
 MODEL = "jev-latest"
 
@@ -111,10 +112,8 @@ class Tactician:
     scene has actually changed enough to be worth a call."""
 
     def __init__(self, hz=THRESHOLDS["call_hz"], budget=THRESHOLDS["call_budget"], model=MODEL):
-        key = os.environ.get("TYPESAFE_API_KEY") or os.environ.get("JEV_API_KEY")
-        if not key:
-            raise RuntimeError("set TYPESAFE_API_KEY (see .env.example)")
-        self.client = TypeSafeClient(api_key=key)
+        # JEV_BACKEND=llamacpp swaps in a local model (no API bill); otherwise real Jev.
+        self.client, model, self.backend = local_judge.make_client(model)
         self.min_dt = 1.0 / hz
         self.budget = budget
         self.model = model
@@ -191,7 +190,7 @@ class Tactician:
                     "probabilities": {k: round(v, 3) for k, v in a["maneuver"].probabilities.items()},
                     "risk": round(a["risk"].score, 2),
                     "target_truly_lost": round(a["target_truly_lost"].noul, 3),
-                    "source": "jev",
+                    "source": "jev", "backend": self.backend,
                 }
                 self.tokens += r.usage.input_tokens + r.usage.output_tokens
                 self.calls += 1

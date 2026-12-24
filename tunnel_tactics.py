@@ -8,8 +8,9 @@ being fast enough.
 Pipelined: several workers each take the freshest scene, so decision RATE can
 exceed 1/latency, while each individual decision is still 0.135s stale.
 """
-import os, threading, time
-from typesafe_sdk import TypeSafeClient, Choice, Noul, Score
+import threading, time
+from typesafe_sdk import Choice, Noul, Score
+import local_judge
 
 MODEL = "jev-latest"
 
@@ -103,8 +104,8 @@ DEFAULT = {"steer": 2.0, "height": 2.0, "risk": 0.0, "confidence": 0.0,
 
 class FastTactician:
     def __init__(self, workers=None, budget=4000):
-        key = os.environ.get("TYPESAFE_API_KEY") or os.environ.get("JEV_API_KEY")
-        self.client = TypeSafeClient(api_key=key)
+        # JEV_BACKEND=llamacpp swaps in a local model (no API bill); otherwise real Jev.
+        self.client, self.model, self.backend = local_judge.make_client(MODEL)
         self.n = workers or THRESHOLDS["workers"]
         self.budget = budget
         self.calls = self.errors = self.tokens = 0
@@ -159,14 +160,14 @@ class FastTactician:
             t0 = time.time()
             try:
                 r = self.client.system_one(state=build_state(scene, speed, sw, cr),
-                                           model=MODEL, questions=QUESTIONS)
+                                           model=self.model, questions=QUESTIONS)
                 a = r.answers
                 j = {"steer": float(a["steer"].score),
                      "height": float(a["height"].score),
                      "steer_conf": round(a["steer"].confidence, 3),
                      "confidence": round(a["steer"].confidence, 3),
                      "risk": round(a["risk"].score, 2),
-                     "source": "jev", "sim_t": sim_t}
+                     "source": "jev", "backend": self.backend, "sim_t": sim_t}
                 with self._lock:
                     self.calls += 1
                     self.tokens += r.usage.input_tokens + r.usage.output_tokens
