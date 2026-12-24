@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README-drone-race-benchmark-testing</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: none;
+padding-left: 2em;
+padding-right: 2em;
+padding-top: 1.5em;
+padding-bottom: 1.5em;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <script>
+  (function () {
+    var last = null;
+    setInterval(function () {
+      fetch(location.href, { method: "HEAD", cache: "no-store" }).then(function (r) {
+        var m = r.headers.get("Last-Modified");
+        if (last === null) last = m;
+        else if (m && m !== last) location.reload();
+      }).catch(function () {});
+    }, 700);
+  })();
+  </script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">README-drone-race-benchmark-testing</h1>
+</header>
+<h1 id="drone-course-benchmark-testing-jev-vs.-a-local-llama.cpp-judge">Drone
+course benchmark testing: Jev vs. a local llama.cpp judge</h1>
+<p>Notes from testing (2026-12-01) whether the Jev tactical layer can be
+swapped for an open model on local hardware. Also covered: what the
+TypeSafe API actually sends and receives, and which architecture
+decisions were made along the way.</p>
+<p>Every flight here is a <strong>single run on seed 1</strong>. The
+main README warns that run-to-run variance is large. Nothing below is a
+seed-matched comparison.</p>
+<h2 id="summary">Summary</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>no-model baseline</th>
+<th>Jev (README)</th>
+<th><strong>Jev (this test)</strong></th>
+<th><strong>qwen3-coder-30b, local</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>furthest point reached</td>
+<td>17.7 m (stuck at station 2)</td>
+<td>77.5 m</td>
+<td><strong>77.3 m</strong></td>
+<td><strong>77.3 m</strong></td>
+</tr>
+<tr class="even">
+<td>got past the low beam</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>collisions</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>target kept in view</td>
+<td>~19%</td>
+<td>82%</td>
+<td>91.6%</td>
+<td>93.5%</td>
+</tr>
+<tr class="odd">
+<td>time with the safety reflex in control</td>
+<td>65-71%</td>
+<td>9%</td>
+<td>5.7%</td>
+<td>6.7%</td>
+</tr>
+<tr class="even">
+<td>calls</td>
+<td>—</td>
+<td>80</td>
+<td>73</td>
+<td>66</td>
+</tr>
+<tr class="odd">
+<td>median judgment latency</td>
+<td>—</td>
+<td>0.11 s</td>
+<td>0.167 s</td>
+<td>0.60 s</td>
+</tr>
+<tr class="even">
+<td>cost</td>
+<td>free</td>
+<td>—</td>
+<td>$0.00345</td>
+<td>free (own hardware)</td>
+</tr>
+</tbody>
+</table>
+<p>Both judges completed the whole course. A local model about 6x slower
+than Jev was still fast enough here. The judgments that matter (climb at
+the low beam, thread the gate) fit comfortably inside the 1.5 s cutoff
+for stale judgments (<code>stale_after_s</code>). The smallest model
+tested, Qwen3-1.7B, was fast but useless (see below).</p>
+<h2 id="architecture-decisions">Architecture decisions</h2>
+<h3 id="a-local-judge-as-a-stand-in-client-local_judge.py">1. A local
+judge as a stand-in client (<code>local_judge.py</code>)</h3>
+<p>Jev is a hosted, closed model. <code>typesafe-sdk</code> refuses to
+start without an API key, and it only talks to TypeSafe’s own
+<code>/v1/systemone</code> protocol. Its <code>TYPESAFE_BASE_URL</code>
+setting changes the host, not the protocol. No official Jev weights
+exist on Hugging Face. A few third-party repos use the name, with
+nothing to show they’re connected to TypeSafe.</p>
+<p>So <code>local_judge.LlamaCppClient</code> copies the one method the
+tacticians call, <code>system_one(state, questions, *, model)</code>, on
+top of llama.cpp’s OpenAI-compatible
+<code>/v1/chat/completions</code>:</p>
+<ul>
+<li>Each question becomes <strong>one request whose answer is exactly
+one token</strong>, forced by a grammar: a letter for a
+<code>Choice</code> option, a digit for a <code>Score</code> level,
+<code>Y</code>/<code>N</code> for a <code>Noul</code>.</li>
+<li>The answer’s distribution comes from <code>logprobs</code>: the
+probabilities of the allowed tokens, renormalized. From that it rebuilds
+the same fields Jev returns:
+<code>Choice.choice/.confidence/.probabilities</code>,
+<code>Score.score</code> (probability-weighted level index), and
+<code>Noul.noul</code> (P(true)).</li>
+<li>The three questions go out <strong>in parallel</strong>. Each prompt
+puts the fixed question text before the changing state, so llama.cpp’s
+prompt cache reuses the fixed part. After warm-up, only ~240 new prompt
+tokens are processed per question.</li>
+<li><code>enable_thinking: false</code> is passed so hybrid-reasoning
+models answer directly.</li>
+<li>It uses only the Python standard library (<code>urllib</code>), so
+nothing new to install.</li>
+</ul>
+<p>It’s turned on with environment variables, and the default path (real
+Jev) is unchanged:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">JEV_BACKEND</span><span class="op">=</span>llamacpp</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">LLAMACPP_URL</span><span class="op">=</span>http://127.0.0.1:8080        <span class="co"># llama-server or llama-swap; /v1 optional</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">LLAMACPP_API_KEY</span><span class="op">=</span>...                      <span class="co"># LLAMA_API_KEY also accepted</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">LLAMACPP_MODEL</span><span class="op">=</span>qwen3-coder-30b            <span class="co"># name as the server lists it</span></span></code></pre></div>
+<p>Both <code>tactics.Tactician</code> (the course) and
+<code>tunnel_tactics.FastTactician</code> (the tunnel) pick it up. The
+tunnel needs about 20 decisions/s, which no local model tested here can
+deliver.</p>
+<h3 id="judgments-must-keep-source-jev">2. Judgments must keep
+<code>source: &quot;jev&quot;</code></h3>
+<p>The first local flight stalled at the low beam even though the model
+answered correctly 90 times. <code>steps_jev_acted_pct</code> was 0.0.
+Three places ignore any judgment whose <code>source</code> isn’t exactly
+<code>&quot;jev&quot;</code>: <code>run.py</code> (the gate that lets a judgment
+act), <code>tunnel.py</code>, and <code>hud.py</code>. The local backend
+had relabeled its judgments <code>&quot;llamacpp&quot;</code>, which silently
+switched the model off.</p>
+<p>Fix: <code>source</code> stays <code>&quot;jev&quot;</code> for every backend,
+and a separate field <code>backend: &quot;typesafe&quot; | &quot;llamacpp&quot;</code>
+records where the answer came from.</p>
+<h3 id="wire-logging-inside-the-sdk-client-typesafe_wirelog.py">3. Wire
+logging inside the SDK client (<code>typesafe_wirelog.py</code>)</h3>
+<p>The SDK accepts a custom HTTP <code>transport</code>. With
+<code>TYPESAFE_WIRELOG=&lt;file.jsonl&gt;</code>, both tacticians build
+their <code>TypeSafeClient</code> with a logging transport and with
+<code>compression=False</code>, so request bodies are plain JSON instead
+of zstd. Each line is one exchange: method, URL, status, elapsed time,
+headers (<code>authorization</code>/<code>cookie</code> redacted), and
+both bodies parsed as JSON. Logs match
+<code>typesafe_wire*.jsonl</code>, which is in
+<code>.gitignore</code>.</p>
+<h3 id="measure-the-model-next-to-the-server">4. Measure the model next
+to the server</h3>
+<p>Judgment latency measured across the internet turned out to be mostly
+network. Through a remote tunnel (a cloud relay), even a do-nothing
+<code>/health</code> request took 1.4-3 s while the home connection was
+saturated by model downloads. Over the LAN it took 6-130 ms. Model
+latency is therefore measured on the llama.cpp host itself, and flights
+send their judgments over the LAN.</p>
+<h2 id="local-model-benchmark">Local model benchmark</h2>
+<p>Hardware: a Framework Desktop (Ryzen AI Max+ 395, 128 GB unified
+memory) running llama.cpp (Vulkan backend) behind llama-swap.</p>
+<p>Method (<code>bench_judge.py</code>):</p>
+<ul>
+<li>Scenes come from a free <code>--no-jev</code> flight, keeping only
+scenes where <code>decision_needed()</code> would trigger a call: 941
+scenes, cached in <code>bench_scenes.json</code>.</li>
+<li>Duplicates are dropped by <code>Tactician._key</code>, the same
+fingerprint the Tactician uses to skip unchanged scenes: 91
+distinct.</li>
+<li>40 scenes are sampled evenly.</li>
+<li>Each judgment is timed exactly as a flight makes it: three questions
+in parallel through <code>LlamaCppClient</code>.</li>
+<li>The baseline gets stuck at the low beam, so the sample
+over-represents fully blocked scenes.</li>
+</ul>
+<p>Results, measured on the llama.cpp host against
+<code>localhost</code>:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>model</th>
+<th>median per judgment</th>
+<th>p90</th>
+<th>first call</th>
+<th>server prompt time / question</th>
+<th>maneuvers chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3-1.7B Q4_K_M</td>
+<td>0.207 s</td>
+<td>0.247 s</td>
+<td>1.8 s</td>
+<td>161 ms (244 tokens)</td>
+<td><code>hold_course</code> 40/40</td>
+</tr>
+<tr class="even">
+<td>Qwen3-Coder-30B-A3B Q4_K_M</td>
+<td>0.638 s</td>
+<td>0.648 s</td>
+<td>1.1 s</td>
+<td>313 ms (240 tokens)</td>
+<td>climb 19, hold 10, gap_left 7, gap_right 2, reacquire 2</td>
+</tr>
+</tbody>
+</table>
+<p>Findings:</p>
+<ul>
+<li><strong>Speed depends on active parameters.</strong> Each judgment
+produces one token, so time is spent almost entirely reading the prompt.
+Qwen3-Coder-30B is a mixture-of-experts model with only ~3.3B active
+parameters, so a 4B dense model isn’t automatically faster.</li>
+<li><strong>Qwen3-1.7B always picks the first option.</strong> It chose
+<code>hold_course</code> everywhere, including <code>p=0.80</code> when
+all five sectors were blocked with 45 m of clear air above. It also
+answered <code>target_truly_lost=1.0</code> with the target in plain
+view. It isn’t judging the scene, so it’s unusable here.</li>
+<li><strong>Qwen3-Coder-30B answers sensibly.</strong> It picks
+<code>climb</code> with p≈1.0 exactly when the path is fully blocked
+with room above, and <code>hold_course</code> when the path is open. Its
+probabilities are nearly all 0 or 1, so its confidence values tell you
+less than Jev’s.</li>
+<li><strong>Some of the coder’s latency is queuing.</strong> It’s served
+with <code>--parallel 2</code>, so the third question waits for a free
+slot: 0.64 s per judgment against 0.31 s per question.
+<code>--parallel 3</code> should bring it closer to the per-question
+time.</li>
+<li>Qwen3-4B-Instruct-2507 Q4_K_M (no reasoning mode) was still
+downloading and hasn’t been tested yet.</li>
+</ul>
+<h2 id="typesafe-api-analysis">TypeSafe API analysis</h2>
+<p>Taken from 73 logged exchanges during the Jev flight
+(<code>typesafe_wire_seed1.jsonl</code>), plus TypeSafe’s public docs
+and OpenAPI spec (<code>https://api.typesafe.ai/openapi.json</code>,
+v0.2.0).</p>
+<p><strong>Endpoints.</strong> The API has exactly two:
+<code>GET /v1/models</code> and <code>POST /v1/systemone</code>.
+Authentication is <code>Authorization: Bearer &lt;key&gt;</code>. The
+SDK sends <code>x-typesafe-sdk</code> and
+<code>x-typesafe-runtime</code> headers, and compresses bodies with zstd
+by default.</p>
+<p><strong>Request</strong>, about 2.8 KB of JSON:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;state&quot;</span><span class="fu">:</span>     <span class="fu">{</span><span class="dt">&quot;mission&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;aircraft&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="er">...</span><span class="fu">},</span> <span class="dt">&quot;observed&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="er">&lt;scene</span> <span class="er">from</span> <span class="er">flight.Eye&gt;</span><span class="fu">}},</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;model&quot;</span><span class="fu">:</span>     <span class="st">&quot;jev-latest&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;questions&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;maneuver&quot;</span><span class="fu">:</span>          <span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;choice&quot;</span><span class="fu">,</span> <span class="dt">&quot;instructions&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="er">...</span><span class="fu">},</span> <span class="dt">&quot;criteria&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;hold_course&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="er">...</span><span class="fu">}},</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;risk&quot;</span><span class="fu">:</span>              <span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;score&quot;</span><span class="fu">,</span>  <span class="dt">&quot;instructions&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;criteria&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;clear and open&quot;</span><span class="ot">,</span> <span class="st">&quot;...&quot;</span><span class="ot">,</span> <span class="st">&quot;...&quot;</span><span class="ot">]</span><span class="fu">},</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;target_truly_lost&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;noul&quot;</span><span class="fu">,</span>   <span class="dt">&quot;instructions&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;criteria&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;true&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;false&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">}}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>The questions travel as structured data: the Python objects’
+<code>model_dump()</code>. Nothing builds a prompt on the client side,
+so the rubric text in <code>tactics.py</code> is exactly what the server
+receives.</p>
+<p><strong>Response:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;model&quot;</span><span class="fu">:</span> <span class="st">&quot;jev-1.14.0&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;answers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;maneuver&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;choice&quot;</span><span class="fu">,</span> <span class="dt">&quot;choice&quot;</span><span class="fu">:</span> <span class="st">&quot;climb&quot;</span><span class="fu">,</span> <span class="dt">&quot;confidence&quot;</span><span class="fu">:</span> <span class="fl">0.82</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                 <span class="dt">&quot;probabilities&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;hold_course&quot;</span><span class="fu">:</span> <span class="fl">0.0</span><span class="fu">,</span> <span class="dt">&quot;gap_left&quot;</span><span class="fu">:</span> <span class="fl">0.0</span><span class="fu">,</span> <span class="dt">&quot;gap_right&quot;</span><span class="fu">:</span> <span class="fl">0.01</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                                   <span class="dt">&quot;climb&quot;</span><span class="fu">:</span> <span class="fl">0.85</span><span class="fu">,</span> <span class="dt">&quot;brake&quot;</span><span class="fu">:</span> <span class="fl">0.04</span><span class="fu">,</span> <span class="dt">&quot;reacquire&quot;</span><span class="fu">:</span> <span class="fl">0.1</span><span class="fu">}},</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;risk&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;score&quot;</span><span class="fu">,</span> <span class="dt">&quot;score&quot;</span><span class="fu">:</span> <span class="fl">1.91</span><span class="fu">,</span> <span class="dt">&quot;confidence&quot;</span><span class="fu">:</span> <span class="fl">0.86</span><span class="fu">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>             <span class="dt">&quot;legend&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;0&quot;</span><span class="fu">:</span> <span class="st">&quot;clear and open&quot;</span><span class="fu">,</span> <span class="dt">&quot;1&quot;</span><span class="fu">:</span> <span class="st">&quot;tight but manageable&quot;</span><span class="fu">,</span> <span class="dt">&quot;2&quot;</span><span class="fu">:</span> <span class="st">&quot;about to hit something&quot;</span><span class="fu">},</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>             <span class="dt">&quot;probabilities&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;0&quot;</span><span class="fu">:</span> <span class="fl">0.01</span><span class="fu">,</span> <span class="dt">&quot;1&quot;</span><span class="fu">:</span> <span class="fl">0.07</span><span class="fu">,</span> <span class="dt">&quot;2&quot;</span><span class="fu">:</span> <span class="fl">0.92</span><span class="fu">}},</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;target_truly_lost&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;noul&quot;</span><span class="fu">,</span> <span class="dt">&quot;noul&quot;</span><span class="fu">:</span> <span class="fl">0.81</span><span class="fu">}</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;usage&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;input_tokens&quot;</span><span class="fu">:</span> <span class="dv">1116</span><span class="fu">,</span> <span class="dt">&quot;output_tokens&quot;</span><span class="fu">:</span> <span class="dv">102</span><span class="fu">}</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Observations:</p>
+<ul>
+<li><code>jev-latest</code> resolved to <code>jev-1.14.0</code> on every
+call.</li>
+<li><code>Choice.confidence</code> is not the top probability (0.82
+against 0.85), so the server computes it some other way.</li>
+<li><code>Score.score</code> is the probability-weighted level: 0.07·1 +
+0.92·2 = 1.91. That’s why the risk thresholds in <code>tactics.py</code>
+(1.45, 1.7) sit on a 0-2 scale.</li>
+<li><code>Noul</code> returns only a probability: no confidence or
+distribution.</li>
+<li>The only TypeSafe-specific response header is
+<code>x-typesafe-request-id</code>. Nothing reports rate limits or
+balance.</li>
+<li>All 73 calls returned 200. Wire latency was 0.166 s median, 0.193 s
+p90, 0.282 s max. The first call of a process took 1.6 s to open the
+connection.</li>
+<li>Usage: about 1,125 input tokens per call (82,088 total). Output
+tokens are free.</li>
+</ul>
+<p><strong>Billing.</strong> No API reports balance, credits or spend;
+check those in the web console. Pricing: $42 per billion input tokens,
+output free. A 65 s course flight costs about $0.003-0.004.
+<code>THRESHOLDS[&quot;call_budget&quot;]</code> (160 calls per episode) caps any
+one flight at about a cent.</p>
+<h2 id="fake-typesafe-server-test-runs-with-no-typesafe.ai-calls">Fake
+TypeSafe server: test runs with no typesafe.ai calls</h2>
+<p><code>fake_typesafe.py</code> is a local fake of the TypeSafe API,
+standard library only. The real SDK and the drone code run unchanged;
+only the base URL points at localhost. Unlike
+<code>JEV_BACKEND=llamacpp</code>, which swaps out the SDK client, this
+keeps the SDK in place, so its request building, zstd compression,
+response checking and retries are all part of what gets observed.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> fake_typesafe.py <span class="at">--tape</span> typesafe_wire_seed1.jsonl <span class="at">--port</span> 8099 <span class="kw">&amp;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">TYPESAFE_BASE_URL</span><span class="op">=</span>http://127.0.0.1:8099 <span class="va">TYPESAFE_API_KEY</span><span class="op">=</span>fake <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">.venv/bin/python</span> run.py <span class="at">--seconds</span> 20 <span class="at">--seeds</span> 1</span></code></pre></div>
+<p>Setting <code>TYPESAFE_API_KEY=fake</code> is a safety net. If a
+request ever reached typesafe.ai, it would be rejected with a 403, not
+billed.</p>
+<p>What it does:</p>
+<ul>
+<li><strong>Endpoints:</strong> <code>GET /v1/models</code> returns the
+real model list, captured from the live API.
+<code>POST /v1/systemone</code> accepts zstd, gzip or plain JSON
+bodies.</li>
+<li><strong>Errors:</strong> missing key → 403 and an empty or invalid
+body → 422, using the same FastAPI-style <code>{&quot;detail&quot;: ...}</code>
+bodies as the real API.</li>
+<li><strong>Replay mode</strong> (the only mode so far):
+<ul>
+<li>It answers with the recorded Jev response whose request asked the
+same questions (same names, types and option keys) and whose
+<code>state.observed</code> is nearest.</li>
+<li>“Nearest” is Euclidean distance over every numeric field, each
+scaled by its spread across the tape. <code>None</code> and booleans
+become their own features, so “target not visible” never matches
+“visible”.</li>
+<li>By default it waits as long as the matched real call took
+(<code>--delay recorded</code>), so timing in the control loop stays
+realistic. <code>--delay 0</code> answers immediately.</li>
+<li>An unrecorded question set (for example the tunnel’s) gets a 422,
+rather than an answer copied from a different question.</li>
+</ul></li>
+<li><strong>Logging:</strong> every exchange goes to <code>--log</code>
+(default <code>typesafe_wire_fake.jsonl</code>) in the same format as
+<code>typesafe_wirelog.py</code>, plus a <code>replay</code> field
+<code>{source, line, distance}</code>. Response headers carry a
+<code>req_fake_NNNNNN</code> request ID, <code>x-fake-replay-line</code>
+and <code>x-fake-replay-distance</code>.</li>
+</ul>
+<p>Test results:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>check</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/v1/models</code> through the SDK</td>
+<td><code>[&#39;jev-latest&#39;, &#39;jev-preview&#39;]</code></td>
+</tr>
+<tr class="even">
+<td>no key / empty questions / unrecorded questions</td>
+<td>403 / 422 / 422, with real-style bodies</td>
+</tr>
+<tr class="odd">
+<td>SDK with zstd compression on (its default)</td>
+<td>decoded and answered, <code>request_id=req_fake_…</code></td>
+</tr>
+<tr class="even">
+<td><strong>seed 1, 20 s</strong> (the recorded flight)</td>
+<td>28 calls, all to <code>127.0.0.1:8099</code>. Client and server logs
+have identical bodies (28/28). Every replay distance was 0.00: the sim
+is deterministic, so with recorded delays it re-flew the recorded flight
+exactly. Past the low beam, 22.6 m, 1 collision</td>
+</tr>
+<tr class="odd">
+<td><strong>seed 2, 30 s</strong> (never recorded)</td>
+<td>46 replays, 0 exact matches, distance median 0.75, max 2.53. Fully
+blocked scenes got a recorded <code>climb</code> and 4-of-5 blocked got
+<code>gap_right</code>. Past the low beam, 36.4 m, 1 collision, target
+in view 93.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Limits:</p>
+<ul>
+<li>Replay only knows situations the tape contains. Scenes far from
+anything recorded still get the nearest answer, and the distance in the
+log tells you how far it was stretched.</li>
+<li>Recording more seeds (<code>TYPESAFE_WIRELOG</code> on real flights,
+then passing several <code>--tape</code> files) widens its
+coverage.</li>
+<li>A <strong>rules</strong> mode (fixed hand-written answers) is
+planned but not built.</li>
+</ul>
+<h3 id="llamacpp-mode">llamacpp mode</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">LLAMACPP_URL</span><span class="op">=</span>http://127.0.0.1:8080 <span class="ex">.venv/bin/python</span> fake_typesafe.py <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--mode</span> llamacpp <span class="at">--llama-model</span> qwen3-coder-30b <span class="at">--port</span> 8098 <span class="kw">&amp;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">TYPESAFE_BASE_URL</span><span class="op">=</span>http://127.0.0.1:8098 <span class="va">TYPESAFE_API_KEY</span><span class="op">=</span>fake <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">.venv/bin/python</span> run.py <span class="at">--seconds</span> 65 <span class="at">--seeds</span> 1</span></code></pre></div>
+<p>How it works:</p>
+<ul>
+<li>It answers through <code>local_judge.LlamaCppClient.judge()</code>,
+the same one-token, grammar-constrained questions the direct
+<code>JEV_BACKEND=llamacpp</code> path uses. <code>judge()</code> now
+accepts wire-format question dicts as well as SDK objects, and returns
+the raw distributions. <code>system_one()</code> is built on it.</li>
+<li>It formats the result exactly like Jev’s response:
+<ul>
+<li><code>choice</code>:
+<code>{choice, confidence, probabilities}</code></li>
+<li><code>score</code>:
+<code>{score, confidence, legend, probabilities}</code>, with
+probabilities keyed <code>&quot;0&quot;..&quot;n&quot;</code></li>
+<li><code>noul</code>: <code>{noul}</code></li>
+<li>values rounded to 2 decimals, and <code>usage</code> taken from
+llama.cpp’s token counts</li>
+</ul></li>
+<li>It differs from Jev in two places:
+<ul>
+<li><code>confidence</code> is simply the top probability, because Jev’s
+formula is unknown.</li>
+<li><code>model</code> reads <code>llamacpp/&lt;model&gt;</code>.</li>
+</ul></li>
+<li>It works for any question set, including the tunnel’s, and any
+situation.</li>
+<li>If llama.cpp is unreachable or times out, the fake returns 502
+<code>{&quot;detail&quot;: {&quot;error_type&quot;: &quot;upstream_error&quot;, ...}}</code>. An
+unanswerable question returns 422.</li>
+<li>The log entry adds a <code>llamacpp</code> field with the model and
+the unrounded distributions.</li>
+</ul>
+<p>Test results with qwen3-coder-30b on the LAN host:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>check</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>fully blocked scene, through the SDK</td>
+<td><code>climb</code>, risk 2.0, 0.63 s</td>
+</tr>
+<tr class="even">
+<td>open scene</td>
+<td><code>hold_course</code>, risk 1.01, 0.64 s</td>
+</tr>
+<tr class="odd">
+<td>tunnel questions (<code>steer</code>, <code>height</code>,
+<code>risk</code>)</td>
+<td>answered: steer 1.96, height 3.34, risk 2.0. Replay mode returns 422
+for these</td>
+</tr>
+<tr class="even">
+<td><strong>seed 1, 65 s course flight</strong></td>
+<td><strong>whole course: 77.2 m, past the low beam, 1 collision, target
+in view 88.7%.</strong> 64 calls, all 200, all to
+<code>127.0.0.1:8098</code>, 0 errors, median 0.68 s</td>
+</tr>
+<tr class="odd">
+<td>direct <code>JEV_BACKEND=llamacpp</code> after the refactor</td>
+<td>still works (<code>climb</code>, 0 errors)</td>
+</tr>
+</tbody>
+</table>
+<p>The flight result is close to the direct
+<code>JEV_BACKEND=llamacpp</code> flight (77.3 m, 0 collisions). The
+extra ~0.08 s per judgment is the added local HTTP hop and zstd
+decoding. One seed per configuration, so the 0 vs 1 collision difference
+doesn’t mean anything.</p>
+<h2 id="reproducing">Reproducing</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-a</span> <span class="kw">&amp;&amp;</span> <span class="bu">.</span> ./.env <span class="kw">&amp;&amp;</span> <span class="bu">set</span> +a</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MUJOCO_GL</span><span class="op">=</span>egl</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Real Jev, logging every request and response (~$0.004)</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="va">TYPESAFE_WIRELOG</span><span class="op">=</span>typesafe_wire_seed1.jsonl <span class="ex">.venv/bin/python</span> run.py <span class="at">--seconds</span> 65 <span class="at">--seeds</span> 1</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Local judge (free); llama.cpp reachable at LLAMACPP_URL</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="va">JEV_BACKEND</span><span class="op">=</span>llamacpp <span class="va">LLAMACPP_MODEL</span><span class="op">=</span>qwen3-coder-30b <span class="ex">.venv/bin/python</span> run.py <span class="at">--seconds</span> 65 <span class="at">--seeds</span> 1</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Latency/agreement benchmark on recorded scenes</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> bench_judge.py qwen3-coder-30b qwen3-1.7b <span class="at">--n</span> 40</span></code></pre></div>
+<p>Run several seeds (<code>--seeds 0 1 2 3 4</code>) before drawing any
+comparison between judges.</p>
+<h2 id="files">Files</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>file</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>local_judge.py</code></td>
+<td>llama.cpp stand-in for <code>TypeSafeClient.system_one</code></td>
+</tr>
+<tr class="even">
+<td><code>typesafe_wirelog.py</code></td>
+<td>logging HTTP transport for the SDK
+(<code>TYPESAFE_WIRELOG</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>fake_typesafe.py</code></td>
+<td>local fake of the TypeSafe API: replays recorded Jev responses, or
+answers with llama.cpp</td>
+</tr>
+<tr class="even">
+<td><code>typesafe_wire_fake*.jsonl</code></td>
+<td>fake server and client logs from the test flights (git-ignored)</td>
+</tr>
+<tr class="odd">
+<td><code>bench_judge.py</code></td>
+<td>latency and agreement benchmark on recorded decision scenes</td>
+</tr>
+<tr class="even">
+<td><code>bench_scenes.json</code></td>
+<td>941 decision scenes from a <code>--no-jev</code> flight (seed
+1)</td>
+</tr>
+<tr class="odd">
+<td><code>bench_taco.jsonl</code></td>
+<td>raw results of the on-host benchmark</td>
+</tr>
+<tr class="even">
+<td><code>typesafe_wire_seed1.jsonl</code></td>
+<td>the 73 logged Jev exchanges from the course flight
+(git-ignored)</td>
+</tr>
+<tr class="odd">
+<td><code>typesafe_wire_smoke.jsonl</code></td>
+<td>the single test call that checked the logger works
+(git-ignored)</td>
+</tr>
+<tr class="even">
+<td><code>jev_seed1_result.json</code></td>
+<td>the Jev flight’s metrics line</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
